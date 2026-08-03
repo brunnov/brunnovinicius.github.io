@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brunno Gonçalves — Full Stack Developer</title>
+<meta name="description" content="Portfólio de Brunno Vinicius Cavalcante Gonçalves, desenvolvedor Full Stack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14151a;
+    --panel: #1b1d24;
+    --panel-2: #21232c;
+    --line: #2c2f3a;
+    --text: #e6e6ea;
+    --muted: #8a8d9a;
+    --key: #7dd3c0;      /* teal — JSON keys */
+    --string: #f2c078;   /* amber — strings/status */
+    --keyword: #b8a6f0;  /* violet — keywords */
+    --accent: #7dd3c0;
+    --accent-2: #f2c078;
+    --danger: #e88a8a;
+    --radius: 10px;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Manrope', system-ui, sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before{
+    content:"";
+    position: fixed; inset:0;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 20% 0%, rgba(125,211,192,0.06), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 90% 10%, rgba(184,166,240,0.05), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  ::selection{ background: var(--key); color: #0c0d10; }
+
+  .wrap{ max-width: 920px; margin:0 auto; padding: 0 28px; position:relative; z-index:1; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background: rgba(20,21,26,0.75);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo{ font-family: var(--mono); font-weight:700; font-size:15px; letter-spacing:-0.02em; }
+  .logo span{ color: var(--key); }
+  .navlinks{ display:flex; gap:28px; font-family: var(--mono); font-size:13px; color: var(--muted); }
+  .navlinks a{ transition: color .15s ease; }
+  .navlinks a:hover{ color: var(--text); }
+  .navlinks .n{ color: var(--accent-2); margin-right:4px; }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  header.hero{ padding: 88px 0 64px; }
+  .eyebrow{
+    font-family: var(--mono); font-size:13px; color: var(--muted);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .dot{ width:8px; height:8px; border-radius:50%; background: var(--key); box-shadow: 0 0 10px var(--key); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+
+  .terminal{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 12px 16px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .term-dot{ width:11px; height:11px; border-radius:50%; }
+  .term-bar .path{
+    margin-left: 10px; font-family: var(--mono); font-size:12px; color: var(--muted);
+  }
+  .term-body{
+    padding: 24px 26px 28px;
+    font-family: var(--mono);
+    font-size: 14px;
+    overflow-x:auto;
+  }
+  .term-line{ color: var(--muted); margin-bottom:14px; }
+  .term-line .prompt{ color: var(--key); }
+  .term-line .cmd{ color: var(--text); }
+  pre.json{ font-family: var(--mono); font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+  .jk{ color: var(--key); }
+  .js{ color: var(--string); }
+  .jn{ color: var(--accent-2); }
+  .jkw{ color: var(--keyword); }
+  .jp{ color: var(--muted); }
+  .cursor{ display:inline-block; width:8px; height:16px; background: var(--key); vertical-align: text-bottom; animation: blink 1s step-start infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-sub{
+    margin-top: 26px; max-width: 620px;
+    color: var(--muted); font-size: 15.5px;
+  }
+  .hero-actions{ display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--mono); font-size: 13px; padding: 11px 18px;
+    border-radius: 7px; border:1px solid var(--line);
+    display:inline-flex; align-items:center; gap:8px;
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ border-color: var(--key); transform: translateY(-1px); }
+  .btn.primary{ background: var(--key); color:#0c0d10; border-color: var(--key); font-weight:700; }
+  .btn.primary:hover{ background:#8fe0cf; }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap:12px; margin-bottom: 34px; }
+  .sec-tag{ font-family: var(--mono); font-size:13px; color: var(--accent-2); }
+  .sec-title{ font-family: var(--sans); font-size: 24px; font-weight:800; letter-spacing:-0.01em; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .about-grid p{ color: var(--muted); font-size:15.5px; margin-bottom: 14px; }
+  .about-grid p strong{ color: var(--text); font-weight:600; }
+  .facts{ font-family: var(--mono); font-size: 13px; }
+  .facts div{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--line); color: var(--muted); }
+  .facts div b{ color: var(--text); font-weight:500; text-align:right; }
+
+  /* ---------- EXPERIENCE (git log style) ---------- */
+  .commit{ position:relative; padding-left: 30px; padding-bottom: 34px; border-left: 1px solid var(--line); }
+  .commit:last-child{ border-left: 1px solid transparent; padding-bottom:0; }
+  .commit::before{
+    content:""; position:absolute; left:-6px; top:2px;
+    width:11px; height:11px; border-radius:50%;
+    background: var(--bg); border: 2px solid var(--key);
+  }
+  .commit-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .commit-hash{ font-family: var(--mono); font-size:12px; color: var(--accent-2); background: rgba(242,192,120,0.1); padding:2px 8px; border-radius:5px; }
+  .commit-role{ font-weight:700; font-size:16.5px; }
+  .commit-meta{ font-family: var(--mono); font-size:12.5px; color: var(--muted); margin-bottom:12px; }
+  .commit ul{ list-style:none; }
+  .commit li{ position:relative; padding-left:18px; color: var(--muted); font-size:14.5px; margin-bottom:8px; }
+  .commit li::before{ content:"+"; position:absolute; left:0; color: var(--key); font-family: var(--mono); font-weight:700; }
+
+  /* ---------- SKILLS (package.json style) ---------- */
+  .pkg{
+    background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 24px 26px; font-family: var(--mono); font-size:13.5px;
+  }
+  .pkg .l1{ color: var(--muted); }
+  .pkg .grp{ margin: 16px 0 4px 18px; color: var(--keyword); }
+  .pkg .row{ margin-left: 36px; display:flex; justify-content:space-between; padding: 4px 0; }
+  .pkg .row .k{ color: var(--key); }
+  .pkg .row .v{ color: var(--string); }
+
+  /* ---------- PROJECT ---------- */
+  .project{
+    background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; display:grid; grid-template-columns: 1fr auto; gap: 20px; align-items:start;
+  }
+  .project h3{ font-size:19px; margin-bottom:8px; }
+  .project p{ color: var(--muted); font-size:14.5px; max-width: 520px; margin-bottom:14px;}
+  .badges{ display:flex; gap:8px; flex-wrap:wrap; }
+  .badge{
+    font-family: var(--mono); font-size:11.5px; color: var(--muted);
+    border:1px solid var(--line); padding:4px 9px; border-radius:6px;
+  }
+  .status-pill{
+    font-family: var(--mono); font-size:11.5px; color: var(--key);
+    border:1px solid var(--key); background: rgba(125,211,192,0.08);
+    padding:5px 10px; border-radius: 20px; white-space:nowrap; height:fit-content;
+  }
+  .project-links{ display:flex; gap:10px; margin-top:16px; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{ display:flex; justify-content:space-between; gap:20px; padding: 16px 0; border-bottom:1px solid var(--line); }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-item h4{ font-size:15.5px; font-weight:700; margin-bottom:4px; }
+  .edu-item .school{ color: var(--muted); font-size:13.5px; }
+  .edu-item .when{ font-family: var(--mono); font-size:12.5px; color: var(--accent-2); white-space:nowrap; }
+
+  /* ---------- CONTACT / FOOTER (config style) ---------- */
+  footer{ padding: 64px 0 48px; border-top: 1px solid var(--line); }
+  .config{
+    background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; font-family: var(--mono); font-size: 13.5px;
+  }
+  .config .ck{ color: var(--key); }
+  .config .cs{ color: var(--string); }
+  .config a:hover .cs{ color: var(--accent-2); text-decoration: underline; }
+  .config-row{ padding: 5px 0; }
+  .foot-note{ margin-top: 28px; text-align:center; color: var(--muted); font-size:12.5px; font-family: var(--mono); }
+
+  @media (max-width: 760px){
+    .navlinks{ display:none; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .project{ grid-template-columns: 1fr; }
+    .term-body{ font-size:12.5px; }
+    header.hero{ padding: 56px 0 44px; }
+    .sec-title{ font-size:20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">brunno<span>.dev</span></div>
+    <div class="navlinks">
+      <a href="#about"><span class="n">01</span>sobre</a>
+      <a href="#experience"><span class="n">02</span>experiência</a>
+      <a href="#skills"><span class="n">03</span>stack</a>
+      <a href="#project"><span class="n">04</span>projeto</a>
+      <a href="#contact"><span class="n">05</span>contato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> disponível para novas oportunidades</div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot" style="background:#e88a8a"></div>
+        <div class="term-dot" style="background:#f2c078"></div>
+        <div class="term-dot" style="background:#7dd3c0"></div>
+        <span class="path">brunno@dev ~ GET /api/brunno</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> <span class="cmd">curl -s api.brunno.dev/me | jq</span></div>
+        <pre class="json"><span class="jp">{</span>
+  <span class="jk">"name"</span><span class="jp">:</span> <span class="js">"Brunno Vinicius Cavalcante Gonçalves"</span><span class="jp">,</span>
+  <span class="jk">"role"</span><span class="jp">:</span> <span class="js">"Full Stack Developer"</span><span class="jp">,</span>
+  <span class="jk">"location"</span><span class="jp">:</span> <span class="js">"Rio de Janeiro, BR"</span><span class="jp">,</span>
+  <span class="jk">"status"</span><span class="jp">:</span> <span class="jkw">"open_to_work"</span><span class="jp">,</span>
+  <span class="jk">"stack"</span><span class="jp">: [</span><span class="js">"Java"</span><span class="jp">, </span><span class="js">"Spring"</span><span class="jp">, </span><span class="js">"Node.js"</span><span class="jp">, </span><span class="js">"Angular"</span><span class="jp">, </span><span class="js">"AWS"</span><span class="jp">],</span>
+  <span class="jk">"currently_studying"</span><span class="jp">:</span> <span class="js">"Data Science & AI"</span><span class="jp">,</span>
+  <span class="jk">"years_experience"</span><span class="jp">:</span> <span class="jn">2</span>
+<span class="jp">}</span><span class="cursor"></span></pre>
+      </div>
+    </div>
+
+    <p class="hero-sub">
+      Desenvolvedor Full Stack com experiência em ambientes corporativos — do desenvolvimento de APIs e microsserviços em Java na Bradesco Seguros, a aplicações escaláveis com Node.js e AWS na iBlue Consulting. Atualmente ampliando a atuação com uma pós-graduação em Ciência de Dados e Inteligência Artificial.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="#contact">→ falar comigo</a>
+      <a class="btn" href="https://www.linkedin.com/in/brunno-gonçalves-93413b32/" target="_blank" rel="noopener">in/brunno-goncalves</a>
+      <a class="btn" href="#project">ver projeto no github</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">01 //</span><h2 class="sec-title">Sobre</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>Comecei na área de TI pelo <strong>Técnico em Informática (CEFET Campos dos Goytacazes)</strong> e, desde então, não parei mais. Passei por consultoria e por uma das maiores seguradoras do Brasil, desenvolvendo sistemas que precisavam funcionar de verdade — em escala, com prazo e com responsabilidade.</p>
+        <p>Hoje meu foco é <strong>desenvolvimento full stack</strong> — Java/Spring e Node.js no back-end, Angular no front, com experiência prática em serviços AWS (Lambda, S3, DynamoDB). Ao mesmo tempo, curso uma <strong>pós-graduação em Ciência de Dados e IA</strong>, porque acredito que o futuro do software passa por integrar dados de forma mais nativa ao produto.</p>
+        <p>Gosto de resolver problemas com código bem estruturado, testado e documentado — não só código que funciona, mas que outra pessoa consegue entender e manter.</p>
+      </div>
+      <div class="facts">
+        <div>localização <b>Rio de Janeiro, RJ</b></div>
+        <div>nível <b>Full Stack Júnior</b></div>
+        <div>foco atual <b>Backend Java/Node + Cloud</b></div>
+        <div>estudando <b>Ciência de Dados & IA</b></div>
+        <div>disponibilidade <b>imediata</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">02 //</span><h2 class="sec-title">Experiência</h2></div>
+
+    <div class="commit">
+      <div class="commit-head">
+        <span class="commit-hash">#a3f1c9</span>
+        <span class="commit-role">Analista de Desenvolvimento</span>
+      </div>
+      <div class="commit-meta">Bradesco Seguros · Maio/2022 – Março/2025</div>
+      <ul>
+        <li>Desenvolvimento e manutenção de APIs e microsserviços em Java para sistemas internos da empresa.</li>
+        <li>Desenvolvimento e manutenção de interfaces de usuário, contribuindo para entregas completas de ponta a ponta.</li>
+      </ul>
+    </div>
+
+    <div class="commit">
+      <div class="commit-head">
+        <span class="commit-hash">#7d2e6b</span>
+        <span class="commit-role">Desenvolvedor Full Stack</span>
+      </div>
+      <div class="commit-meta">iBlue Consulting · Fevereiro/2021 – Abril/2022</div>
+      <ul>
+        <li>Desenvolvimento de aplicações escaláveis com Node.js e Java, integrando serviços AWS (Lambda, S3, DynamoDB).</li>
+        <li>Criação de dashboards em Angular para visualização de dados operacionais.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">03 //</span><h2 class="sec-title">Stack técnica</h2></div>
+
+    <div class="pkg">
+      <div class="l1">{</div>
+      <div class="grp">"backend":</div>
+      <div class="row"><span class="k">"Java"</span><span class="v">"Spring Boot"</span></div>
+      <div class="row"><span class="k">"Node.js"</span><span class="v">"REST APIs"</span></div>
+      <div class="row"><span class="k">"Python"</span><span class="v">"scripting / dados"</span></div>
+
+      <div class="grp">"frontend":</div>
+      <div class="row"><span class="k">"Angular"</span><span class="v">"SPA / dashboards"</span></div>
+      <div class="row"><span class="k">"JavaScript / TypeScript"</span><span class="v">"ES6+"</span></div>
+
+      <div class="grp">"data":</div>
+      <div class="row"><span class="k">"PostgreSQL"</span><span class="v">"relacional"</span></div>
+      <div class="row"><span class="k">"MySQL / SQL Server"</span><span class="v">"relacional"</span></div>
+
+      <div class="grp">"cloud_devops":</div>
+      <div class="row"><span class="k">"AWS"</span><span class="v">"Lambda · S3 · DynamoDB · EC2"</span></div>
+      <div class="row"><span class="k">"Docker"</span><span class="v">"containerização"</span></div>
+      <div class="row"><span class="k">"Git"</span><span class="v">"controle de versão"</span></div>
+
+      <div class="grp">"process":</div>
+      <div class="row"><span class="k">"Scrum"</span><span class="v">"ágil"</span></div>
+      <div class="row"><span class="k">"Jira"</span><span class="v">"gestão de tarefas"</span></div>
+      <div class="l1" style="margin-top:12px;">}</div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">04 //</span><h2 class="sec-title">Projeto em destaque</h2></div>
+
+    <div class="project">
+      <div>
+        <h3>Task Manager API</h3>
+        <p>API REST completa para gerenciamento de tarefas — autenticação JWT, PostgreSQL, migrations com Flyway, testes automatizados e deploy containerizado.</p>
+        <div class="badges">
+          <span class="badge">Java 17</span>
+          <span class="badge">Spring Boot 3</span>
+          <span class="badge">Spring Security + JWT</span>
+          <span class="badge">PostgreSQL</span>
+          <span class="badge">Docker</span>
+          <span class="badge">JUnit + Mockito</span>
+          <span class="badge">GitHub Actions</span>
+        </div>
+        <div class="project-links">
+          <a class="btn" href="#" target="_blank" rel="noopener">↗ ver repositório</a>
+          <a class="btn" href="#" target="_blank" rel="noopener">↗ documentação (swagger)</a>
+        </div>
+      </div>
+      <span class="status-pill">● em produção</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">05 //</span><h2 class="sec-title">Formação</h2></div>
+
+    <div class="edu-item">
+      <div>
+        <h4>Pós-Graduação em Ciência de Dados e Inteligência Artificial</h4>
+        <div class="school">Universidade Veiga de Almeida</div>
+      </div>
+      <div class="when">previsão 2025</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h4>Bacharelado em Sistemas de Informação</h4>
+        <div class="school">Universidade Veiga de Almeida</div>
+      </div>
+      <div class="when">concluído 2022</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h4>Técnico em Informática</h4>
+        <div class="school">CEFET Campos dos Goytacazes</div>
+      </div>
+      <div class="when">concluído 2012</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">06 //</span><h2 class="sec-title">Contato</h2></div>
+    <div class="config">
+      <div class="config-row"><span class="ck">email</span>  = <a href="mailto:brunnovinicius@gmail.com"><span class="cs">"brunnovinicius@gmail.com"</span></a></div>
+      <div class="config-row"><span class="ck">phone</span>  = <span class="cs">"+55 (21) 97227-3784"</span></div>
+      <div class="config-row"><span class="ck">linkedin</span> = <a href="https://www.linkedin.com/in/brunno-gonçalves-93413b32/" target="_blank" rel="noopener"><span class="cs">"/in/brunno-gonçalves"</span></a></div>
+      <div class="config-row"><span class="ck">github</span> = <a href="#" target="_blank" rel="noopener"><span class="cs">"/brunnovinicius"</span></a></div>
+      <div class="config-row"><span class="ck">location</span> = <span class="cs">"São Cristóvão, Rio de Janeiro — RJ"</span></div>
+    </div>
+    <p class="foot-note">construído com HTML, CSS e JetBrains Mono — hospedado no GitHub Pages</p>
+  </div>
+</footer>
+
+</body>
+</html>
